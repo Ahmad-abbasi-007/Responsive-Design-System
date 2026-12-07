@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appverse Design System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar with Dropdown & Mobile Menu -->
+    <header class="navbar">
+        <div class="navbar__logo">Appverse UI</div>
+        
+        <!-- Mobile Menu Toggle -->
+        <input type="checkbox" id="nav-toggle" class="navbar__checkbox" aria-label="Toggle menu">
+        <label for="nav-toggle" class="navbar__hamburger" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </label>
+
+        <nav class="navbar__menu" aria-label="Main Navigation">
+            <a href="#" class="navbar__link">Home</a>
+            <div class="navbar__dropdown">
+                <button class="navbar__link navbar__dropdown-btn" aria-expanded="false">Components ▾</button>
+                <ul class="navbar__dropdown-menu">
+                    <li><a href="#buttons">Buttons</a></li>
+                    <li><a href="#forms">Forms</a></li>
+                    <li><a href="#cards">Cards</a></li>
+                </ul>
+            </div>
+            <a href="#modals" class="navbar__link">Modals</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">Appverse Design System</h1>
+
+        <!-- 1. Buttons -->
+        <section id="buttons" class="showcase-section">
+            <h2>Buttons</h2>
+            <div class="flex-row">
+                <button class="btn btn--primary">Primary</button>
+                <button class="btn btn--secondary">Secondary</button>
+                <button class="btn btn--outline">Outline</button>
+                <button class="btn btn--disabled" disabled>Disabled</button>
+            </div>
+        </section>
+
+        <!-- 2. Forms with Validation -->
+        <section id="forms" class="showcase-section">
+            <h2>Form Elements</h2>
+            <form class="form-group">
+                <div class="form-control">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" class="input" placeholder="Enter your name">
+                </div>
+                <div class="form-control form-control--error">
+                    <label for="email">Email (Error State)</label>
+                    <input type="email" id="email" class="input" value="wrong@email">
+                    <span class="error-text">Please enter a valid email address.</span>
+                </div>
+                <div class="form-control form-control--success">
+                    <label for="pass">Password (Success)</label>
+                    <input type="password" id="pass" class="input" value="StrongPass123">
+                </div>
+            </form>
+        </section>
+
+        <!-- 3. Cards & Badges & Avatars -->
+        <section id="cards" class="showcase-section">
+            <h2>Cards, Badges & Avatars</h2>
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="card__header">
+                        <div class="avatar">
+                            <img src="https://via.placeholder.com/40" alt="User Avatar">
+                        </div>
+                        <span class="badge badge--success">Active</span>
+                    </div>
+                    <h3 class="card__title">User Profile</h3>
+                    <p class="card__text">This is a sample card with an avatar and a status badge.</p>
+                    <button class="btn btn--primary" id="open-modal-btn">Open Modal</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Sortable Data Table & Pagination -->
+        <section id="tables" class="showcase-section">
+            <h2>Data Table</h2>
+            <table class="table" id="data-table">
+                <thead>
+                    <tr>
+                        <th data-sort="name">Name <span class="sort-icon">↕</span></th>
+                        <th data-sort="role">Role <span class="sort-icon">↕</span></th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Ahmad</td><td>Developer</td><td><button class="btn btn--outline">Edit</button></td></tr>
+                    <tr><td>Ali</td><td>Designer</td><td><button class="btn btn--outline">Edit</button></td></tr>
+                    <tr><td>Sara</td><td>Manager</td><td><button class="btn btn--outline">Edit</button></td></tr>
+                </tbody>
+            </table>
+            <div class="pagination">
+                <button class="btn btn--outline" aria-label="Previous page">&laquo; Prev</button>
+                <span class="pagination__pages">Page 1 of 5</span>
+                <button class="btn btn--outline" aria-label="Next page">Next &raquo;</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. Modal with Focus Trap -->
+    <div class="modal" id="myModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal__overlay" data-close></div>
+        <div class="modal__content">
+            <h2 id="modal-title">Modal Title</h2>
+            <p>This is a sample modal. It should trap focus and lock background scrolling.</p>
+            <input type="text" placeholder="Focusable element 1">
+            <input type="text" placeholder="Focusable element 2">
+            <div class="modal__actions">
+                <button class="btn btn--secondary" data-close>Cancel</button>
+                <button class="btn btn--primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Button to trigger toast -->
+    <div style="text-align: center; margin: 2rem;">
+        <button class="btn btn--primary" id="toast-btn">Show Toast Notification</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
